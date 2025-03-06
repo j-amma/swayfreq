@@ -28,15 +28,15 @@ A video processing pipeline has been developed so that users may can simply choo
 ### Sample notebooks
 Several sample notebooks used to facilitate analysis for an accompanying manuscript have been included.
 - manitou_manuscript.ipynb - a notebook that analyzes the sway of two trees in a stand of trees at the Manitou Experimental Forest, CO using VVS and accelerometer data.
-- niwotridge_manuscript - a notebook that analyzes the sway of a fir tree in Niwot Ridge, CO using VVS, MBT, and accelerometer data.
-- snoqualmie_manuscript - a notebook that illustrates using the video processing to investigate a snow unloading event.
+- niwotridge_manuscript.ipynb - a notebook that analyzes the sway of a fir tree in Niwot Ridge, CO using VVS, MBT, and accelerometer data.
+- snoqualmie_manuscript.ipynb - a notebook that illustrates using the video processing to investigate a snow unloading event.
 - troutlake_manuscript.ipynb - a notebook that analyzes the sway of a tree in Trout Lake, Wisconsin using both VVS, MBT, and accelerometer data
 
 ### Analyzer objects
 The VVSAnalyzer and MBTAnalyzer objects provide a convenient interfce for invoking the video processing algorithms. After first defining key parameters, the user can create a MBT analyzer object and step through each of the video processing pipeline (to examine intermediate output) or call `analyze()` to run the entire pipeline (see trout_manuscript.ipynb for example).
 
 ### Memory burden
-Working with uncompressed video data often requires a large amount of RAM. Consider working with small regions of interest (ROIs). 
+Working with uncompressed video data often requires a large amount of RAM. Consider working with small regions of interest (ROIs) or on a machine with a suitable amount of RAM. See the hpc directory for example scripts used to process the entire frame on a HPC. 
 
 ## Video processing pipeline
 The logic for both video processing algorithms has been abstracted into a modular pipeline with 4 abstract steps:
