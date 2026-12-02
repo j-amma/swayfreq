@@ -1,10 +1,28 @@
 [build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
 name = "swayfreq"
-version = "2.0.0"
-description = "Measure the frequency of a vibrating object using video data."
-authors = [{name = "Joe Ammatelli"}]
-license = {text = "MIT License"}
+version = "2.0.0.dev0"
+description = "Measure the sway frequency of vibrating objects (such as trees) from video."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "Joseph Ammatelli" }]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swayfreq"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]

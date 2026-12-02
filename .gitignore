@@ -1,0 +1,49 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Packaging and build output
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Environments
+.venv/
+venv/
+.env
+.conda/
+
+# Docs build (mkdocs)
+site/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# swayfreq run output (default output dir is "out")
+out/
+*.zarr/
+
+# Video clips: never committed (case matters on Linux and macOS)
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.avi
+*.AVI
+*.mkv
+*.m4v
+
+# Scratch output from spike scripts
+gap_replay_comb.png
+first_frame_grid.png
