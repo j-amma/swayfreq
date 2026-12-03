@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from swayfreq import Signals
+from swayfreq import Signals, Spectra
 
 
 def make(t=50, grid=(3, 4), **kwargs):
@@ -67,3 +67,65 @@ def test_bad_input_raises(kwargs):
 def test_frozen():
     with pytest.raises(AttributeError):
         make().fs = 30.0
+
+
+# -------------------------------------------------------------------- Spectra
+def make_spectra(**kwargs):
+    settings = dict(
+        freq=np.arange(5) * 0.25,
+        psd=np.ones((5, 12)),
+        fs=20.0,
+        nperseg=40,
+        nfft=80,
+        n_segments=3,
+        grid=(3, 4),
+        band_hz=(0.25, 0.75),
+    )
+    settings.update(kwargs)
+    return Spectra(**settings)
+
+
+def test_spectra_properties():
+    sp = make_spectra()
+    assert (sp.n_freq, sp.n_pixels) == (5, 12)
+    assert sp.psd.dtype == np.float32
+    assert sp.segment_s == pytest.approx(2.0)
+    assert sp.df == pytest.approx(0.25)
+    assert sp.resolution_hz == pytest.approx(0.5)
+    np.testing.assert_array_equal(sp.band_mask, [False, True, True, True, False])
+    assert sp.as_grid().shape == (5, 3, 4)
+
+
+def test_spectra_band_defaults_to_the_frequency_range():
+    sp = make_spectra(band_hz=None)
+    assert sp.band_hz == (0.0, 1.0)
+    assert sp.band_mask.all()
+
+
+def test_spectra_as_grid_needs_a_grid():
+    with pytest.raises(ValueError):
+        make_spectra(grid=None).as_grid()
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        dict(psd=np.ones(5)),
+        dict(psd=np.ones((4, 12))),
+        dict(freq=[0.0, 0.25, 0.25, 0.5, 0.75]),
+        dict(grid=(3, 5)),
+        dict(fs=0.0),
+        dict(n_segments=0),
+        dict(nfft=20),                              # shorter than a segment
+        dict(segment_psd=np.ones((2, 5))),          # needs (n_segments, F)
+        dict(segment_start=np.arange(2)),
+    ],
+)
+def test_spectra_bad_input_raises(kwargs):
+    with pytest.raises(ValueError):
+        make_spectra(**kwargs)
+
+
+def test_spectra_is_frozen():
+    with pytest.raises(AttributeError):
+        make_spectra().fs = 30.0
